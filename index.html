@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSM Clinical Learning</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <style>
+    :root{--bg:#f8fafc;--panel:#fff;--text:#0f172a;--muted:#475569;--line:#dbe4ee;--accent:#2563eb}
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+    header{padding:18px 16px;background:#0f172a;color:#fff;position:sticky;top:0}
+    .top{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    main{max-width:900px;margin:0 auto;padding:16px}
+    .btn{border:1px solid #ffffff33;background:#2563eb;color:#fff;padding:10px 14px;border-radius:12px;cursor:pointer}
+    .btn.secondary{background:transparent;border-color:#ffffff55}
+    .hidden{display:none}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+    h1,h2,h3,p{margin:0 0 8px}
+    ul{margin:8px 0 0 18px}
+    .note{color:var(--muted);font-size:14px}
+    .badge{display:inline-block;background:#e0ecff;color:#1742a0;padding:4px 8px;border-radius:999px;font-size:12px;margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div>
+        <h1>DSM Clinical Learning</h1>
+        <p class="note">Installable app with proper icon and install button</p>
+      </div>
+      <div>
+        <button id="installBtn" class="btn hidden">Install</button>
+        <button id="refreshBtn" class="btn secondary">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Clinical learning module</h2>
+      <p>This version is configured as a proper PWA so the app installs with its own icon instead of a generic browser icon.</p>
+      <p class="note">Use a local server or Netlify. Opening the file directly may prevent install prompts in some browsers.</p>
+    </div>
+    <div id="app"></div>
+  </main>
+
+  <script>
+    const app = document.getElementById('app');
+    fetch('./data.json')
+      .then(r => r.json())
+      .then(data => {
+        data.disorders.forEach(d => {
+          const div = document.createElement('div');
+          div.className = 'card';
+          div.innerHTML = `
+            <div class="badge">${d.category}</div>
+            <h3>${d.name}</h3>
+            <p><strong>Major symptoms</strong></p>
+            <ul>${d.symptoms.map(s => `<li>${s}</li>`).join('')}</ul>
+          `;
+          app.appendChild(div);
+        });
+      });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => location.reload());
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js');
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.remove('hidden');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.classList.add('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>

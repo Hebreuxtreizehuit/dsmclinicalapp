@@ -1,0 +1,41 @@
+{
+  "disorders": [
+    {
+      "category": "Schizophrenia Spectrum",
+      "name": "Schizophrenia",
+      "symptoms": [
+        "Delusions",
+        "Hallucinations (often auditory)",
+        "Disorganized speech",
+        "Disorganized or catatonic behavior",
+        "Negative symptoms such as reduced emotional expression"
+      ]
+    },
+    {
+      "category": "Depressive Disorders",
+      "name": "Major Depressive Disorder",
+      "symptoms": [
+        "Depressed mood",
+        "Loss of interest (anhedonia)",
+        "Weight or appetite changes",
+        "Sleep disturbances",
+        "Fatigue",
+        "Feelings of worthlessness",
+        "Difficulty concentrating"
+      ]
+    },
+    {
+      "category": "Anxiety Disorders",
+      "name": "Generalized Anxiety Disorder",
+      "symptoms": [
+        "Excessive worry",
+        "Restlessness",
+        "Fatigue",
+        "Difficulty concentrating",
+        "Irritability",
+        "Muscle tension",
+        "Sleep disturbance"
+      ]
+    }
+  ]
+}
